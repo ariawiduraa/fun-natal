@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "demo": false,
+  "language": "id",
+  "tier": "premium",
+  "relationship": "pasangan",
+  "recipient": "Alethea",
+  "nickname": "Alethea",
+  "sender": "Aria",
+  "since": "2026-12-11",
+  "album": [
+    {
+      "photo": "gifts/demo/foto1.jpg",
+      "title": "Malam Penuh Balon",
+      "story": "Balon perak, pita yang menjuntai, dan kamu yang tidak berhenti tersenyum sejak pintu dibuka. Malam itu aku cuma ingin menyimpan wajahmu selamanya.",
+      "place": "Kamar penuh balon"
+    },
+    {
+      "photo": "gifts/demo/foto2.jpg",
+      "title": "Pejamkan Mata, Buat Permohonan",
+      "story": "Kamu memejamkan mata lama sekali, katanya sedang membuat permohonan. Sampai sekarang kamu belum mau cerita isinya. Tidak apa-apa, aku akan menunggu sambil ikut mewujudkannya.",
+      "place": "Di antara balon perak"
+    },
+    {
+      "photo": "gifts/demo/foto3.jpg",
+      "title": "Memegang Semua Talinya",
+      "story": "Aku memegang tali balon sebanyak itu supaya tidak ada yang terbang ke langit-langit. Ternyata separuhnya memang sudah di atas sana dari tadi.",
+      "place": "Di tepi kasur"
+    },
+    {
+      "photo": "gifts/demo/foto4.jpg",
+      "title": "Langit-langit dari Balon",
+      "story": "Hitam, putih, dan perak, sampai langit-langitnya tidak kelihatan lagi. Pita-pitanya menjuntai seperti hujan, dan kamu berjalan di bawahnya sambil tertawa.",
+      "place": "Langit-langit kamar"
+    },
+    {
+      "photo": "gifts/demo/foto5.jpg",
+      "title": "Tawa yang Paling Kusuka",
+      "story": "Kamu menoleh tepat saat aku memanggil, dengan tawa yang membuat matamu menyipit. Dari semua foto malam itu, ini yang paling sering kubuka lagi.",
+      "place": "Di depan dinding balon perak"
+    },
+    {
+      "photo": "gifts/demo/foto6.jpg",
+      "title": "Balon Hati di Atas Kepala",
+      "story": "Kamu menatap balon-balon berbentuk hati itu lama sekali, seperti sedang menghitungnya. Aku pura-pura tidak memperhatikan, padahal aku sedang memperhatikanmu.",
+      "place": "Di samping buket"
+    },
+    {
+      "photo": "gifts/demo/foto7.jpg",
+      "title": "Pose Paling Tidak Serius",
+      "story": "Buketnya hampir sebesar aku, jadi aku berbaring di belakangnya dan berpose seaneh mungkin. Kamu tertawa sampai fotonya goyang. Untung yang ini masih jelas.",
+      "place": "Di balik buket raksasa"
+    },
+    {
+      "photo": "gifts/demo/foto8.jpg",
+      "title": "Wajah-wajah Konyol",
+      "story": "Satu foto serius, satu foto konyol: itu aturan kita. Yang ini jelas foto konyolnya, dan justru foto inilah yang paling sering kita tertawakan.",
+      "place": "Kamar penuh balon"
+    },
+    {
+      "photo": "gifts/demo/foto9.jpg",
+      "title": "Dua Jam, Satu Waktu",
+      "story": "Dua jam tangan dalam satu kotak: satu untukmu, satu untukku, supaya ke mana pun kita pergi, waktu kita tetap sama. Lalu kamu mencium pipiku, dan jadilah foto terbaik malam itu.",
+      "place": "Kamar penuh balon"
+    }
+  ],
+  "memoryPhotos": [
+    "gifts/demo/foto1.jpg",
+    "gifts/demo/foto2.jpg",
+    "gifts/demo/foto3.jpg",
+    "gifts/demo/foto4.jpg",
+    "gifts/demo/foto5.jpg",
+    "gifts/demo/foto8.jpg"
+  ],
+  "video": {
+    "src": "gifts/demo/video1.mp4",
+    "poster": "gifts/demo/video1.jpg",
+    "caption": "Padang hijau dan kerudung putih yang menari ditiup angin."
+  },
+  "cast": {
+    "sender": {
+      "gender": "m",
+      "name": "Aria",
+      "art": ""
+    },
+    "recipient": {
+      "gender": "f",
+      "name": "Alethea",
+      "art": ""
+    }
+  }
+}
