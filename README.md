@@ -1,12 +1,42 @@
+<div align="center">
+
+<img src="assets/px/og.png" alt="Santa's Christmas Parcel Banner" width="720" />
+
 # Santa's Christmas Parcel
 
-An interactive 3D Christmas gift web experience with a photo album, memory-matching mini-game, video message, and personalized letters.
+**An interactive 3D Christmas gift web experience featuring a festive village, photo album, memory-matching mini-game, video message, and personalized letters.**
 
-> **Note:** All personal human photos (`foto1.jpg` – `foto9.jpg` and their `-thumb.jpg` thumbnails) in `gifts/demo/` have been replaced with emoji placeholder cards so the project is safe to share and easy to customize.
+[Preview](#-preview) · [Features](#-features) · [Structure](#-project-structure) · [Customize](#-how-to-customize) · [Run Locally](#-run-locally)
+
+</div>
+
+> [!NOTE]
+> Personal album photos (`foto1.jpg` – `foto9.jpg` and their `-thumb.jpg` thumbnails) in `gifts/demo/` have been replaced with emoji placeholder cards so this repository is safe to share and easy to customize.
 
 ---
 
-## Folder Structure
+## ✨ Preview
+
+A small look at some of the pixel-art scenes and characters included in the experience:
+
+| Christmas Village | Postcard Memories | Santa's Parcel |
+| :---: | :---: | :---: |
+| <img src="assets/px/ending-lg.png" alt="Christmas Village Scene" width="220" /> | <img src="assets/px/postcard-1.png" alt="Christmas Village Postcard" width="220" /> | <img src="assets/px/santa-present.png" alt="Santa Holding Gift" width="140" /> |
+| *3D & pixel-art festive village* | *Collectible postcards & album stories* | *Interactive gift & letter delivery* |
+
+---
+
+## 🎁 Features
+
+- **Interactive 3D Village** — Explore a cozy winter scene built with Three.js, complete with background music and sound effects.
+- **Photo Album** — Browse 9 curated memories with custom titles, stories, and locations.
+- **Memory-Matching Mini-Game** — Play a festive card-matching game using your own photos.
+- **Video Message** — Play a dedicated video greeting with a custom poster cover.
+- **Personalized Cast & Letters** — Customize sender/recipient names, nicknames, special dates, and character genders.
+
+---
+
+## 📁 Project Structure
 
 ```text
 .
@@ -24,11 +54,11 @@ An interactive 3D Christmas gift web experience with a photo album, memory-match
 
 ---
 
-## Tutorial: How to Customize
+## 🛠 How to Customize
 
-### 1. Customize Sender & Receiver Names
+### 1. Sender & Receiver Names
 
-Open `gifts/demo/config.json` and update the following fields:
+Open [`gifts/demo/config.json`](gifts/demo/config.json) and update the following fields:
 
 ```json
 {
@@ -51,15 +81,18 @@ Open `gifts/demo/config.json` and update the following fields:
 }
 ```
 
-- **`recipient`**: Full or display name of the person receiving the gift.
-- **`nickname`**: Short/affectionate name used in letters and dialogues.
-- **`sender`**: Name of the person sending the gift.
-- **`since`**: Special date in `YYYY-MM-DD` format.
-- **`cast.sender` / `cast.recipient`**: Controls the character names and genders (`"m"` or `"f"`).
+| Field | Description |
+| :--- | :--- |
+| `recipient` | Full or display name of the person receiving the gift |
+| `nickname` | Short or affectionate name used in letters and dialogues |
+| `sender` | Name of the person sending the gift |
+| `since` | Special date in `YYYY-MM-DD` format |
+| `cast.sender` / `cast.recipient` | Character names and genders (`"m"` or `"f"`) |
 
-#### Optional: Update the Browser Tab & Link Preview Title
+<details>
+<summary>Optional: Update the browser tab & link preview title in <code>index.html</code></summary>
 
-Open `index.html` and replace `"Aria's Christmas Parcel"` in these three tags:
+Replace `"Aria's Christmas Parcel"` in these three tags inside [`index.html`](index.html):
 
 ```html
 <title>Sender's Christmas Parcel</title>
@@ -67,18 +100,18 @@ Open `index.html` and replace `"Aria's Christmas Parcel"` in these three tags:
 <meta name="twitter:title" content="Sender's Christmas Parcel" />
 ```
 
+</details>
+
 ---
 
-### 2. Change the Photos
+### 2. Album & Memory Game Photos
 
-You can customize the 9 album photos in two ways:
+Choose whichever workflow fits best:
 
-#### Option A: Quick Replace (Keep the same filenames)
-1. Prepare your 9 photos as `.jpg` files named `foto1.jpg` through `foto9.jpg`.
-2. Copy them into `gifts/demo/`, overwriting the emoji placeholders.
-3. **Important for thumbnails:** The memory-matching mini-game automatically looks for `-thumb.jpg` files (`foto1-thumb.jpg` through `foto9-thumb.jpg`) when a path is named `foto<N>.jpg`.
-   - Overwrite `foto1-thumb.jpg` – `foto9-thumb.jpg` with your photos (or resized/cropped versions of them) so the memory game shows your photos instead of the emoji placeholders.
-4. Open `gifts/demo/config.json` and update each entry's `"title"`, `"story"`, and `"place"` inside `"album"`:
+#### Option A — Quick Replace *(keep the same filenames)*
+1. Prepare 9 `.jpg` photos named `foto1.jpg` through `foto9.jpg` and place them in `gifts/demo/`.
+2. Overwrite `foto1-thumb.jpg` – `foto9-thumb.jpg` with your photos (or cropped/resized versions) so the memory-matching mini-game displays them instead of the emoji placeholders.
+3. Update each entry's `"title"`, `"story"`, and `"place"` inside `"album"` in [`gifts/demo/config.json`](gifts/demo/config.json):
 
 ```json
 "album": [
@@ -91,9 +124,9 @@ You can customize the 9 album photos in two ways:
 ]
 ```
 
-#### Option B: Use Custom Filenames or Formats (`.png`, `.webp`, etc.)
-1. Put your image files inside `gifts/demo/` (for example: `my-photo-1.png`, `my-photo-2.webp`).
-2. Update the `"photo"` paths in `"album"` and the paths in `"memoryPhotos"` (up to 6 photos) inside `gifts/demo/config.json`:
+#### Option B — Custom Filenames or Formats *(e.g. `.png`, `.webp`)*
+1. Place your image files inside `gifts/demo/` (for example: `my-photo-1.png`, `my-photo-2.webp`).
+2. Update the `"photo"` paths in `"album"` and the paths in `"memoryPhotos"` (up to 6 photos) inside [`gifts/demo/config.json`](gifts/demo/config.json):
 
 ```json
 "memoryPhotos": [
@@ -106,15 +139,16 @@ You can customize the 9 album photos in two ways:
 ]
 ```
 
-> **Tip:** Files that are **not** named `foto<number>.jpg` do not require a separate `-thumb` file—the app will use the image path directly.
+> [!TIP]
+> Files **not** named `foto<number>.jpg` do not require a separate `-thumb.jpg` file—the app loads the image path directly.
 
 ---
 
-### 3. Change the Video
+### 3. Video Message
 
-1. Place your `.mp4` video inside `gifts/demo/` (e.g. overwrite `gifts/demo/video1.mp4`, or add a new file like `gifts/demo/our-video.mp4`).
-2. Place a poster/cover image (`.jpg`) for the video inside `gifts/demo/` (e.g. overwrite `gifts/demo/video1.jpg`).
-3. Update the `"video"` section in `gifts/demo/config.json`:
+1. Place your `.mp4` video inside `gifts/demo/` (e.g. overwrite `gifts/demo/video1.mp4` or add `gifts/demo/our-video.mp4`).
+2. Place a poster/cover image (`.jpg`) inside `gifts/demo/` (e.g. overwrite `gifts/demo/video1.jpg`).
+3. Update the `"video"` section in [`gifts/demo/config.json`](gifts/demo/config.json):
 
 ```json
 "video": {
@@ -126,12 +160,12 @@ You can customize the 9 album photos in two ways:
 
 ---
 
-## Preview Locally
+## 🚀 Run Locally
 
-Because the app loads `gifts/demo/config.json` via `fetch()`, open it through a local web server rather than double-clicking `index.html`:
+Because the app loads `gifts/demo/config.json` via `fetch()`, serve it through a local web server rather than opening `index.html` directly:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in your browser.
+Then open **http://localhost:8080** in your browser.
