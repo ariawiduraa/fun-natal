@@ -30,9 +30,10 @@ A small look at some of the pixel-art scenes and characters included in the expe
 
 - **Interactive 3D Village** — Explore a cozy winter scene built with Three.js, complete with background music and sound effects.
 - **Photo Album** — Browse 9 curated memories with custom titles, stories, and locations.
-- **Memory-Matching Mini-Game** — Play a festive card-matching game using your own photos.
+- **Memory-Matching & Village Mini-Games** — Play festive mini-games across the village, each with a small **Skip** button in the top-left corner if you want to move ahead right away.
 - **Video Message** — Play a dedicated video greeting with a custom poster cover.
-- **Personalized Cast & Letters** — Customize sender/recipient names, nicknames, special dates, and character genders.
+- **In-App Name & Character Customization** — Players can enter custom names for both characters directly in the app (Figure 1: girl character, Figure 2: boy character) and update them anytime from the menu.
+- **Watermark-Free Giftcard** — Save the final personalized Christmas giftcard as a clean PNG with no watermark.
 
 ---
 
@@ -58,7 +59,9 @@ A small look at some of the pixel-art scenes and characters included in the expe
 
 ### 1. Sender & Receiver Names
 
-Open [`gifts/demo/config.json`](gifts/demo/config.json) and update the following fields:
+Users can type custom names for both **Figure 1 (Recipient — girl)** and **Figure 2 (Sender — boy)** directly in the app during character selection (or anytime later via **Ganti tokoh / Change character** in the menu).
+
+To change the default names or settings before opening the app, edit [`gifts/demo/config.json`](gifts/demo/config.json):
 
 ```json
 {
@@ -66,6 +69,9 @@ Open [`gifts/demo/config.json`](gifts/demo/config.json) and update the following
   "nickname": "Receiver Nickname",
   "sender": "Sender Name",
   "since": "2026-12-11",
+  "features": {
+    "watermark": false
+  },
   "cast": {
     "sender": {
       "gender": "m",
@@ -83,11 +89,12 @@ Open [`gifts/demo/config.json`](gifts/demo/config.json) and update the following
 
 | Field | Description |
 | :--- | :--- |
-| `recipient` | Full or display name of the person receiving the gift |
+| `recipient` | Default display name of the person receiving the gift (Figure 1) |
 | `nickname` | Short or affectionate name used in letters and dialogues |
-| `sender` | Name of the person sending the gift |
+| `sender` | Default name of the person sending the gift (Figure 2) |
 | `since` | Special date in `YYYY-MM-DD` format |
-| `cast.sender` / `cast.recipient` | Character names and genders (`"m"` or `"f"`) |
+| `features.watermark` | Set to `false` so saved giftcards and pages have no watermark |
+| `cast.sender` / `cast.recipient` | Character names and genders (`"m"` for boy, `"f"` for girl) |
 
 <details>
 <summary>Optional: Update the browser tab & link preview title in <code>index.html</code></summary>
