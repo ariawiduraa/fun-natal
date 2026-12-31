@@ -4,10 +4,13 @@
   "language": "id",
   "tier": "premium",
   "relationship": "pasangan",
-  "recipient": "Alethea",
-  "nickname": "Alethea",
+  "recipient": "Someone",
+  "nickname": "Someone",
   "sender": "Aria",
   "since": "2026-12-11",
+  "features": {
+    "watermark": false
+  },
   "album": [
     {
       "photo": "gifts/demo/foto1.jpg",
@@ -85,7 +88,7 @@
     },
     "recipient": {
       "gender": "f",
-      "name": "Alethea",
+      "name": "Someone",
       "art": ""
     }
   }

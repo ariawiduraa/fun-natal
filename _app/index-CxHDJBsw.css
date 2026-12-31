@@ -3043,6 +3043,41 @@ body {
     text-wrap: balance
 }
 
+.cp-name-wrap {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--px) * 2);
+    margin-top: calc(var(--px) * 4);
+    width: min(100%, 300px)
+}
+
+.cp-name-label {
+    font: 700 12px/1 var(--f-pixel);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #ffd060;
+    text-shadow: 0 var(--px) 0 var(--ink)
+}
+
+.cp-name-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 0;
+    padding: calc(var(--px) * 4) calc(var(--px) * 6);
+    text-align: center;
+    font: 700 15px/1.2 var(--f-body);
+    color: #2a1810;
+    background: #f4ead3;
+    box-shadow: 0 0 0 calc(var(--px) * 2) var(--ink),0 calc(var(--px) * 4) 0 calc(var(--px) * 2) #140a0666,inset 0 calc(var(--px) * 2) 0 #fffaf0,inset 0 calc(var(--px) * -2) 0 #e0d1b2;
+    outline: none
+}
+
+.cp-name-input:focus {
+    background: #fffaf0;
+    box-shadow: 0 0 0 calc(var(--px) * 2) #ffd060,0 0 0 calc(var(--px) * 4) var(--ink),0 calc(var(--px) * 4) 0 calc(var(--px) * 4) #140a0666
+}
+
 .cp-stage {
     position: relative;
     display: flex;
@@ -9012,6 +9047,34 @@ img.native {
     right: calc(var(--px) * -10);
     z-index: 5;
     margin: 0
+}
+
+.sheet-skip {
+    position: absolute;
+    top: calc(var(--px) * -8);
+    left: calc(var(--px) * -6);
+    z-index: 5;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    padding: calc(var(--px) * 3) calc(var(--px) * 6);
+    font: 700 11px/1 var(--f-pixel);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #5a3a26;
+    background: #f4ead3;
+    box-shadow: 0 0 0 calc(var(--px) * 2) var(--ink),0 calc(var(--px) * 3) 0 calc(var(--px) * 2) #140a0655,inset 0 calc(var(--px) * 2) 0 #fffaf0,inset 0 calc(var(--px) * -2) 0 #e0d1b2;
+    transition: transform .08s steps(1),background-color .08s steps(1)
+}
+
+.sheet-skip:hover {
+    background: #fffaf0;
+    color: #2a1810;
+    transform: translateY(calc(var(--px) * -1))
+}
+
+.sheet-skip:active {
+    transform: translateY(calc(var(--px) * 2))
 }
 
 .sheet-head .sheet-titles,.sheet-head:not(:has(.sheet-back)) .sheet-titles {

@@ -14597,7 +14597,7 @@ function Fp(l, i, s=new Date) {
             text: st(Q.text, fe.replyText)
         },
         features: {
-            watermark: B.watermark !== !1,
+            watermark: B.watermark === !0,
             micBlow: B.micBlow !== !1,
             haptics: B.haptics !== !1,
             snowfall: B.snowfall !== !1
@@ -14792,6 +14792,46 @@ function xr(l) {
     OA.forEach(i => i()),
     Pa
 }
+function applyCustomNames(rName, sName) {
+    let changed = !1;
+    const next = {
+        ...Pa,
+        cast: {
+            sender: {
+                ...Pa.cast.sender
+            },
+            recipient: {
+                ...Pa.cast.recipient
+            }
+        }
+    };
+    if (rName && rName.trim()) {
+        const rn = rName.trim().slice(0, fe.recipient);
+        next.recipient = rn,
+        next.nickname = rn.slice(0, fe.nickname),
+        next.cast.recipient.name = rn.slice(0, fe.castName),
+        changed = !0
+    }
+    if (sName && sName.trim()) {
+        const sn = sName.trim().slice(0, fe.sender);
+        next.sender = sn,
+        next.senderSign = sn.slice(0, fe.senderSign),
+        next.cast.sender.name = sn.slice(0, fe.castName),
+        changed = !0
+    }
+    return changed ? (Pa = next,
+    _v({
+        lang: Pa.language,
+        rel: Pa.relationship,
+        recipient: Pa.recipient,
+        nickname: Pa.nickname,
+        sender: Pa.sender,
+        since: Pa.since
+    }),
+    qp++,
+    OA.forEach(i => i()),
+    Pa) : Pa
+}
 async function mE(l=`${Nr}gifts/demo/config.json`) {
     for (let i = 0; i < 2; i++) {
         try {
@@ -14871,7 +14911,9 @@ const $l = () => ({
     cookie: null,
     ended: !1,
     look: null,
-    senderLook: null
+    senderLook: null,
+    recipientName: null,
+    senderName: null
 })
   , lA = l => `christmasparcel:v1:${iE(`${typeof location > "u" ? "" : location.host + location.pathname}|${l.recipient}|${l.sender}`)}`;
 function bE() {
@@ -14903,6 +14945,8 @@ function jm(l) {
             const c = u => lo.includes(u) ? u : null;
             return o.look = c(o.look),
             o.senderLook = c(o.senderLook),
+            o.recipientName = typeof o.recipientName == "string" && o.recipientName.trim() ? o.recipientName.trim().slice(0, fe.recipient) : null,
+            o.senderName = typeof o.senderName == "string" && o.senderName.trim() ? o.senderName.trim().slice(0, fe.sender) : null,
             o
         }
     } catch {}
@@ -14920,7 +14964,9 @@ const vE = l => ({
     claimed: l.claimed,
     uses: l.uses,
     look: l.look ?? null,
-    senderLook: l.senderLook ?? null
+    senderLook: l.senderLook ?? null,
+    recipientName: l.recipientName ?? null,
+    senderName: l.senderName ?? null
 })
   , Qi = l => Na.find(i => !l.done.includes(i)) ?? null;
 function EE(l, i) {
@@ -15171,7 +15217,7 @@ function Kp(l) {
     }
     , [l])
 }
-function sh({title: l, kicker: i, onClose: s, children: o, className: c="", closeLabel: u=M("sheet.back"), footer: A}) {
+function sh({title: l, kicker: i, onClose: s, onSkip: sk, children: o, className: c="", closeLabel: u=M("sheet.back"), footer: A}) {
     const f = T.useRef(null);
     return T.useEffect( () => {
         var d;
@@ -15187,7 +15233,15 @@ function sh({title: l, kicker: i, onClose: s, children: o, className: c="", clos
             className: "sheet-card",
             children: [m.jsxs("header", {
                 className: "sheet-head",
-                children: [s && m.jsx(wE, {
+                children: [sk && m.jsx("button", {
+                    type: "button",
+                    className: "sheet-skip",
+                    onClick: () => {
+                        re.sfx("ui-select", .45),
+                        sk()
+                    },
+                    children: M("dialog.skip")
+                }), s && m.jsx(wE, {
                     icon: "back",
                     label: u,
                     onClick: s,
@@ -15463,6 +15517,7 @@ function zE({step: l, gender: i, name: s, partner: o, initial: c, onPick: u}) {
     const [A,f] = T.useState(i ?? (c ? Ls(c) : (o == null ? void 0 : o.gender) === "m" ? "f" : "m"))
       , d = i ? oi[i] : oi[A]
       , [g,y] = T.useState(c && d.includes(c) ? c : d[0])
+      , [nm,setNm] = T.useState(s || "")
       , [b,E] = T.useState(!1)
       , C = T.useRef([]);
     T.useEffect( () => {
@@ -15485,11 +15540,13 @@ function zE({step: l, gender: i, name: s, partner: o, initial: c, onPick: u}) {
       , j = () => {
         b || (E(!0),
         re.sfx("confirm", .6),
-        setTimeout( () => u(g), 520))
+        setTimeout( () => u(g, nm.trim()), 520))
     }
     ;
     T.useEffect( () => {
         const B = R => {
+            if (R.target && (R.target.tagName === "INPUT" || R.target.tagName === "TEXTAREA"))
+                return;
             const G = d.indexOf(g)
               , U = 3
               , se = N => {
@@ -15514,7 +15571,7 @@ function zE({step: l, gender: i, name: s, partner: o, initial: c, onPick: u}) {
     const Q = l === "r" ? o ? M("cast.lead", {
         teman: o.name
     }) : M("cast.leadAlone") : M("cast.leadSender", {
-        teman: s
+        teman: nm.trim() || s
     });
     return m.jsx("div", {
         className: `cp ${b ? "out" : ""}`,
@@ -15534,6 +15591,23 @@ function zE({step: l, gender: i, name: s, partner: o, initial: c, onPick: u}) {
                 }), m.jsx("p", {
                     className: "cp-lead",
                     children: Q
+                }), m.jsxs("label", {
+                    className: "cp-name-wrap",
+                    children: [m.jsx("span", {
+                        className: "cp-name-label",
+                        children: l === "r" ? Pa.language === "en" ? "Recipient Name" : "Nama Penerima" : Pa.language === "en" ? "Sender Name" : "Nama Pengirim"
+                    }), m.jsx("input", {
+                        type: "text",
+                        className: "cp-name-input",
+                        value: nm,
+                        maxLength: l === "r" ? fe.recipient : fe.sender,
+                        placeholder: l === "r" ? Pa.language === "en" ? "Enter name..." : "Tulis nama penerima..." : Pa.language === "en" ? "Enter sender name..." : "Tulis nama pengirim...",
+                        onChange: R => setNm(R.target.value),
+                        onKeyDown: R => {
+                            R.key === "Enter" && (R.preventDefault(),
+                            j())
+                        }
+                    })]
                 })]
             }), m.jsxs("div", {
                 className: "cp-stage",
@@ -15554,7 +15628,7 @@ function zE({step: l, gender: i, name: s, partner: o, initial: c, onPick: u}) {
                         scale: "cpb"
                     }), m.jsx("figcaption", {
                         className: "cp-plate gold",
-                        children: s || M(l === "r" ? "cast.you" : "cast.them")
+                        children: nm.trim() || s || M(l === "r" ? "cast.you" : "cast.them")
                     })]
                 }, g)]
             }), !i && m.jsx("div", {
@@ -26304,6 +26378,7 @@ function T2({gift: l, id: i, hooks: s, onDone: o, onClose: c}) {
         title: nh(l, i),
         kicker: Hs(l, i),
         onClose: c,
+        onSkip: () => o({}),
         className: `st-${i}`,
         children: u
     })
@@ -26613,7 +26688,8 @@ function U2() {
                 return u("error");
             Z.current = lA(ga.get());
             const le = jm(Z.current);
-            if (Y.current = le,
+            if ((le.recipientName || le.senderName) && applyCustomNames(le.recipientName, le.senderName),
+            Y.current = le,
             f(le),
             ma && (window.__jump = xe => {
                 const ke = Br(xe);
@@ -26981,18 +27057,22 @@ function U2() {
         }), B && B.length > 0 && m.jsx(zE, {
             step: B[0],
             gender: B[0] === "r" ? tt.cast.recipient.gender : tt.cast.sender.gender,
-            name: B[0] === "r" ? tt.cast.recipient.name : tt.cast.sender.name,
+            name: B[0] === "r" ? tt.recipient : tt.sender,
             partner: B[0] === "r" ? Sr(tt, A).includes("s") ? null : he.s : he.r,
             initial: B[0] === "r" ? A.look ?? null : A.senderLook ?? null,
-            onPick: x => {
-                const F = B[0];
+            onPick: (x, nm) => {
+                const F = B[0]
+                  , cl = (nm || "").trim();
                 X(le => F === "r" ? {
                     ...le,
-                    look: x
+                    look: x,
+                    recipientName: cl || le.recipientName
                 } : {
                     ...le,
-                    senderLook: x
+                    senderLook: x,
+                    senderName: cl || le.senderName
                 }),
+                cl && applyCustomNames(F === "r" ? cl : null, F === "s" ? cl : null),
                 R(le => le && le.length > 1 ? le.slice(1) : null)
             }
         }, B[0]), c === "ritual" && !j && !B && m.jsx(a2, {
@@ -27031,7 +27111,7 @@ function U2() {
             onCoupons: () => C("stocking"),
             onGallery: () => A.ended || ma ? C("gallery") : ne(M("hud.galleryLocked")),
             onRestart: xn,
-            onCast: tt.cast.recipient.art ? void 0 : () => R(["r"])
+            onCast: tt.cast.recipient.art ? void 0 : () => R(tt.cast.sender.art ? ["r"] : ["r", "s"])
         }), d && m.jsx(T2, {
             gift: tt,
             id: d,
